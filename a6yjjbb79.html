@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajout Produit (admin) | Ma Boutique</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .hidden { display: none; }
+    .code-form { max-width: 350px; margin: 3em auto; background: #f5f5f5; border-radius: 8px; padding: 2em; box-shadow: 0 2px 12px #0002; }
+  </style>
+</head>
+<body>
+  <nav id="navbar"></nav>
+  <main>
+    <div id="code-check" class="code-form">
+      <h2>Accès restreint</h2>
+      <form id="codeForm">
+        <label>Code d’accès :
+          <input type="password" id="codeInput" required>
+        </label>
+        <button type="submit" class="btn">Valider</button>
+      </form>
+      <div id="code-error" style="color:red;display:none;">Code incorrect.</div>
+    </div>
+    <div id="add-product-form" class="hidden">
+      <h2>Ajouter / Modifier un produit</h2>
+      <form id="productForm">
+        <label>Nom :
+          <input type="text" id="nom" required>
+        </label>
+        <label>Description :
+          <textarea id="description" required></textarea>
+        </label>
+        <label>Prix d'achat (F) :
+          <input type="number" id="prix_achat" min="0" step="0.01" required>
+        </label>
+        <label>Prix de vente (F) :
+          <input type="number" id="prix_vente" min="0" step="0.01" required>
+        </label>
+        <label>Catégorie :
+          <input type="text" id="categorie" required>
+        </label>
+        <label>Stock :
+          <input type="number" id="stock" min="0" required>
+        </label>
+        <label>URL de l’image :
+          <input type="url" id="image" required placeholder="assets/images/nom.jpg">
+        </label>
+        <label>Codes promo associés (séparés par virgule, optionnel) :
+          <input type="text" id="codes_promo">
+        </label>
+        <button type="submit" class="btn">Ajouter / Modifier</button>
+      </form>
+      <div id="add-success" style="color:green;"></div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/admin-ajout-produit.js"></script>
+</body>
+</html>
